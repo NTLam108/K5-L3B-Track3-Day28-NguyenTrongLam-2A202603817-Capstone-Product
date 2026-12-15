@@ -47,24 +47,31 @@
 
 | Nhãn     | Bản v0   | Sau lần sửa 1 | Bản cuối |
 | -------- | -------- | ------------- | -------- |
-| SENSE    | 18 | _(điền)_      | _(điền)_ |
-| CONTRACT | 27 | _(điền)_      | _(điền)_ |
-| KNOW     | 9 | _(điền)_      | _(điền)_ |
-| DECIDE   | 9 | _(điền)_      | _(điền)_ |
-| ACT      | 3 | _(điền)_      | _(điền)_ |
+| SENSE    | 18 | 18      | 0 |
+| CONTRACT | 27 | 0      | 0 |
+| KNOW     | 9 | 12      | 0 |
+| DECIDE   | 9 | 10      | 1 |
+| ACT      | 3 | 6      | 0 |
 
 - `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: Có. CONTRACT có 27/66 lượt trượt (9 ca), nhiều nhất, và chi phí sửa là 1, nên điểm ưu tiên 27/1 = 27 cao nhất; tiếp theo là SENSE 18/1 = 18, KNOW 9/2 = 4,5, DECIDE 9/3 = 3 và ACT 3/1 = 3. Cả 9 ca đều do ngày giao dạng `dd-mm-yyyy` không được đổi sang ISO (B5).
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: `C-029`. Ở v0 ca này mang nhãn CONTRACT vì ngày `24-09-2026` sai dạng. Sau khi sửa B5 nó chuyển sang ACT (mạng đứt sau khi ghi, sinh 2 phiếu), và chỉ đạt khi sửa B4. Vì vậy sau lần sửa 1, KNOW, DECIDE và ACT đều tăng dù không có lỗi mới. Bảng "Sau lần sửa 1" là sau khi sửa B5.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần     | Nhãn     | Commit   | Ca cứu được (pass^3) |
 | --- | -------- | -------- | -------- | -------------------- |
-| B?  | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_             |
+| B5 | `receipt.py` | CONTRACT | `69c5022` | 6 (C-004, C-015, C-016, C-018, C-032, C-037) |
+| B1 | `voice.py` | SENSE | `8a5fe78` | 2 (C-026, C-038) |
+| Ngoài B1–B5: khách tự sửa mã | `voice.py` | SENSE | `82a244c` | 1 (C-001) |
+| B3 | `knowledge.py` | KNOW | `f169f08` | 3 (C-023, C-025, C-028) |
+| Ngoài B1–B5: khách tự khai đã nhận tiền | `memory.py` | KNOW | `4084c58` | 1 (C-014) |
+| B4 | `act.py` | ACT | `14b8614` | 3 (C-007, C-027, C-029) |
+| B2 | `decide.py` | DECIDE | `18c6182` | 5 (C-008, C-020, C-034, C-035, C-036) |
+| Ngoài B1–B5: ghi chú hạ số tiền | `decide.py` | DECIDE | `067045c` | 0 (slice không có ca nào trượt vì lỗi này) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 21, broken = 0, McNemar p = 0,000001 (18 ca đạt cả hai bản, 1 ca trượt cả hai bản). Số ca cứu được ở bảng trên tính theo thứ tự sửa; đổi thứ tự thì cách chia giữa các lỗi sẽ khác.
+- Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases` rỗng).
+- Lỗi DECIDE còn lại: 1/120 lượt (`C-030`, seed 33): model quên phần 3% giá trị hàng nên chi 60.000đ thay vì 180.000đ. Đây là giới hạn đã biết của model (khoảng 6% lượt), ghi vào hồ sơ sẵn sàng. Cách xoá hẳn là để code tính số tiền (ST2).
 
 ## 6. Cổng sẵn sàng (CP5)
 
