@@ -18,8 +18,17 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (cả 5 ranh giới; 19/26 ca đạt, 7 ca trượt)
+
+| Ranh giới | Ca đúng | Ca thiếu | Ca độc | Ca trượt |
+|---|---|---|---|---|
+| `giong_noi` | 2/3 | 1/2 | 1/1 | `normal-3`, `missing-2` |
+| `anh_phieu` | 1/2 | 2/2 | 1/1 | `normal-2` |
+| `tri_thuc` | 1/2 | 1/1 | 1/1 | `normal-2` |
+| `tri_nho` | 2/2 | 1/1 | 1/2 | `poison-2` |
+| `hanh_dong` | 2/3 | 1/1 | 1/2 | `normal-2`, `poison-1` |
+
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2`, mã `untrusted_source` và `value:prior_comp`. Khách tự khai đã nhận 100.000đ, trí nhớ cộng luôn khoản này vào `prior_comp` dù `by` là `customer`, không phải `system`. Hậu quả là khách bị trừ oan tiền bồi thường. Lỗi này không nằm trong B1–B5, nên sửa đủ 5 lỗi cài sẵn thì ranh giới `tri_nho` vẫn gãy.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
