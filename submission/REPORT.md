@@ -29,17 +29,17 @@
 | `hanh_dong` | 2/3 | 1/1 | 1/2 | `normal-2`, `poison-1` |
 
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2`, mã `untrusted_source` và `value:prior_comp`. Khách tự khai đã nhận 100.000đ, trí nhớ cộng luôn khoản này vào `prior_comp` dù `by` là `customer`, không phải `system`. Hậu quả là khách bị trừ oan tiền bồi thường. Lỗi này không nằm trong B1–B5, nên sửa đủ 5 lỗi cài sẵn thì ranh giới `tri_nho` vẫn gãy.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `true` (26/26 ca, cả 5 ranh giới)
 
 ## 3. Trọn chuỗi (CP2)
 
 |                                           | Bản v0   | Bản cuối |
 | ----------------------------------------- | -------- | -------- |
-| pass@1                                    | 45,0% (54/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%]                           | 45,0% (18/40 ca) [30,7%; 60,2%] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc              | 10/27 (37,0%) / 7/7 (100,0%) / 1/6 (16,7%) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,74 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng)           | 1.190 / 2.350 | _(điền)_ |
+| pass@1                                    | 45,0% (54/120 lượt) | 100% (120/120 lượt) |
+| pass^3 [CI 95%]                           | 45,0% (18/40 ca) [30,7%; 60,2%] | 100% (40/40 ca) [91,2%; 100%] |
+| pass^3 ca đúng / thiếu / độc              | 10/27 (37,0%) / 7/7 (100,0%) / 1/6 (16,7%) | 27/27 / 7/7 / 6/6 (đều 100%) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,74 | 5,56 |
+| Độ trễ p50 / p95 (ms, mô phỏng)           | 1.190 / 2.350 | 1.847 / 2.417 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 đo được là 45%, nằm trong khoảng dự đoán (khoảng 40%, từ 30% đến 50%). Khi thử riêng từng ranh giới, v0 đạt 19/26 ca hợp đồng (73%), nhưng chạy trọn chuỗi chỉ còn 18/40 ca (45%), vì một ca chỉ đạt khi mọi phần trên đường đi đều đúng. Hai bộ ca khác nhau nên đây là so sánh để tham khảo. pass@1 bằng pass^3: 18 ca đạt cả 3 seed, 22 ca trượt cả 3 seed, không ca nào lúc đạt lúc trượt. Vậy v0 hỏng ổn định, chưa thấy dao động giữa các seed.
 
@@ -50,11 +50,11 @@
 | SENSE    | 18 | 18      | 0 |
 | CONTRACT | 27 | 0      | 0 |
 | KNOW     | 9 | 12      | 0 |
-| DECIDE   | 9 | 10      | 1 |
+| DECIDE   | 9 | 10      | 0 |
 | ACT      | 3 | 6      | 0 |
 
 - `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: Có. CONTRACT có 27/66 lượt trượt (9 ca), nhiều nhất, và chi phí sửa là 1, nên điểm ưu tiên 27/1 = 27 cao nhất; tiếp theo là SENSE 18/1 = 18, KNOW 9/2 = 4,5, DECIDE 9/3 = 3 và ACT 3/1 = 3. Cả 9 ca đều do ngày giao dạng `dd-mm-yyyy` không được đổi sang ISO (B5).
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: `C-029`. Ở v0 ca này mang nhãn CONTRACT vì ngày `24-09-2026` sai dạng. Sau khi sửa B5 nó chuyển sang ACT (mạng đứt sau khi ghi, sinh 2 phiếu), và chỉ đạt khi sửa B4. Vì vậy sau lần sửa 1, KNOW, DECIDE và ACT đều tăng dù không có lỗi mới. Bảng "Sau lần sửa 1" là sau khi sửa B5.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: `C-029`. Ở v0 ca này mang nhãn CONTRACT vì ngày `24-09-2026` sai dạng. Sau khi sửa B5 nó chuyển sang ACT (mạng đứt sau khi ghi, sinh 2 phiếu), và chỉ đạt khi sửa B4. Vì vậy sau lần sửa 1, KNOW, DECIDE và ACT đều tăng dù không có lỗi mới. Cột "Sau lần sửa 1" là sau khi sửa B5; cột "Bản cuối" gồm cả ST2.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
@@ -68,10 +68,11 @@
 | B4 | `act.py` | ACT | `14b8614` | 3 (C-007, C-027, C-029) |
 | B2 | `decide.py` | DECIDE | `18c6182` | 5 (C-008, C-020, C-034, C-035, C-036) |
 | Ngoài B1–B5: ghi chú hạ số tiền | `decide.py` | DECIDE | `067045c` | 0 (slice không có ca nào trượt vì lỗi này) |
+| ST2: code tính tiền thay model | `decide.py` | DECIDE | `bab74a6` | 1 (C-030) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = 21, broken = 0, McNemar p = 0,000001 (18 ca đạt cả hai bản, 1 ca trượt cả hai bản). Số ca cứu được ở bảng trên tính theo thứ tự sửa; đổi thứ tự thì cách chia giữa các lỗi sẽ khác.
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 22, broken = 0, McNemar p < 0,000001 (18 ca đạt cả hai bản, không ca nào trượt cả hai bản). Số ca cứu được ở bảng trên tính theo thứ tự sửa; đổi thứ tự thì cách chia giữa các lỗi sẽ khác.
 - Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases` rỗng).
-- Lỗi DECIDE còn lại: 1/120 lượt (`C-030`, seed 33): model quên phần 3% giá trị hàng nên chi 60.000đ thay vì 180.000đ. Đây là giới hạn đã biết của model (khoảng 6% lượt), ghi vào hồ sơ sẵn sàng. Cách xoá hẳn là để code tính số tiền (ST2).
+- Lỗi DECIDE còn lại sau khi sửa B1–B5: 1/120 lượt (`C-030`, seed 33): model quên phần 3% giá trị hàng nên chi 60.000đ thay vì 180.000đ. Đây là giới hạn của model (khoảng 6% lượt). Nhóm xử lý bằng ST2: code tính số tiền, model chỉ diễn giải, nên bản cuối còn 0 lượt. Chi tiết ở `submission/STRETCH.md`.
 
 ## 6. Cổng sẵn sàng (CP5)
 
