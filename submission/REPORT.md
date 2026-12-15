@@ -47,13 +47,13 @@
 
 | Nhãn     | Bản v0   | Sau lần sửa 1 | Bản cuối |
 | -------- | -------- | ------------- | -------- |
-| SENSE    | _(điền)_ | _(điền)_      | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_      | _(điền)_ |
-| KNOW     | _(điền)_ | _(điền)_      | _(điền)_ |
-| DECIDE   | _(điền)_ | _(điền)_      | _(điền)_ |
-| ACT      | _(điền)_ | _(điền)_      | _(điền)_ |
+| SENSE    | 18 | _(điền)_      | _(điền)_ |
+| CONTRACT | 27 | _(điền)_      | _(điền)_ |
+| KNOW     | 9 | _(điền)_      | _(điền)_ |
+| DECIDE   | 9 | _(điền)_      | _(điền)_ |
+| ACT      | 3 | _(điền)_      | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: Có. CONTRACT có 27/66 lượt trượt (9 ca), nhiều nhất, và chi phí sửa là 1, nên điểm ưu tiên 27/1 = 27 cao nhất; tiếp theo là SENSE 18/1 = 18, KNOW 9/2 = 4,5, DECIDE 9/3 = 3 và ACT 3/1 = 3. Cả 9 ca đều do ngày giao dạng `dd-mm-yyyy` không được đổi sang ISO (B5).
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
