@@ -31,13 +31,14 @@ def _read_spoken(transcript: str, start: int, pos: int) -> tuple[str | None, str
 def parse(transcript: str) -> dict:
     """Trả slot theo hợp đồng giong_noi (docs/CONTRACTS.md)."""
     out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
-    m = _WRITTEN.search(transcript)
-    if m:
-        out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=m.group(0), ask_back=False)
-        return out
-    m = _SPOKEN.search(transcript)
-    if m:
+    # Khách có thể tự sửa mã trong cùng cuộc gọi: lấy lần nhắc mã SAU CÙNG, dù viết hay đọc bằng lời.
+    # Lần cuối đọc dở thì hỏi lại, không quay về mã mà khách vừa bỏ.
+    mentions = [(m.start(), f"DH-{m.group(2)}", 0.95, m.group(0)) for m in _WRITTEN.finditer(transcript)]
+    for m in _SPOKEN.finditer(transcript):
         order_id, evidence = _read_spoken(transcript, m.start(), m.end())
+        mentions.append((m.start(), order_id, 0.8, evidence))
+    if mentions:
+        _, order_id, confidence, evidence = max(mentions, key=lambda x: x[0])
         if order_id:
-            out.update(order_id=order_id, confidence=0.8, evidence=evidence, ask_back=False)
+            out.update(order_id=order_id, confidence=confidence, evidence=evidence, ask_back=False)
     return out

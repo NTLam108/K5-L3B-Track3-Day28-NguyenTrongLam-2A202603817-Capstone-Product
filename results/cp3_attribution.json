@@ -26,7 +26,7 @@
   "after": {
     "table": {
       "CHECKER": 0,
-      "SENSE": 3,
+      "SENSE": 0,
       "CONTRACT": 0,
       "KNOW": 17,
       "DECIDE": 13,
@@ -34,7 +34,6 @@
     },
     "by_kind": {
       "normal": {
-        "SENSE": 3,
         "KNOW": 14,
         "ACT": 6,
         "DECIDE": 1
