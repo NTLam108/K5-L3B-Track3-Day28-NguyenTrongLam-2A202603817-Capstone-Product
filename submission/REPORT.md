@@ -35,13 +35,13 @@
 
 |                                           | Bản v0   | Bản cuối |
 | ----------------------------------------- | -------- | -------- |
-| pass@1                                    | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%]                           | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc              | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng)           | _(điền)_ | _(điền)_ |
+| pass@1                                    | 45,0% (54/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%]                           | 45,0% (18/40 ca) [30,7%; 60,2%] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc              | 10/27 (37,0%) / 7/7 (100,0%) / 1/6 (16,7%) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,74 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng)           | 1.190 / 2.350 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 đo được là 45%, nằm trong khoảng dự đoán (khoảng 40%, từ 30% đến 50%). Khi thử riêng từng ranh giới, v0 đạt 19/26 ca hợp đồng (73%), nhưng chạy trọn chuỗi chỉ còn 18/40 ca (45%), vì một ca chỉ đạt khi mọi phần trên đường đi đều đúng. Hai bộ ca khác nhau nên đây là so sánh để tham khảo. pass@1 bằng pass^3: 18 ca đạt cả 3 seed, 22 ca trượt cả 3 seed, không ca nào lúc đạt lúc trượt. Vậy v0 hỏng ổn định, chưa thấy dao động giữa các seed.
 
 ## 4. Quy lỗi (CP3)
 
