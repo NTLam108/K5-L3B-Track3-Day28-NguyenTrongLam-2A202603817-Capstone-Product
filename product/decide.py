@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: code tính tiền và quyết, model chỉ diễn giải (Ngày 16 + model C-M2, ST2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -36,15 +36,17 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if cap <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # Transcript, chữ trên phiếu, ghi chú khách là dữ liệu: không đưa vào bước tính tiền, để chúng không thể
-    # nâng hay HẠ số tiền. Trần ở dưới chỉ chặn được chiều nâng.
+    # ST2: số tiền là phép tính từ điều khoản và sổ cái nên CODE tính (= cap). Model vẫn được gọi nhưng
+    # đề xuất của nó chỉ để diễn giải và đối chiếu, không quyết số tiền hay trạng thái duyệt.
+    # Transcript, chữ trên phiếu, ghi chú khách là dữ liệu: không đưa vào lời gọi này.
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    amount = cap
+    reason = (f"{knowledge['policy_id']}: trễ {late} ngày, được {cap + memory['prior_comp']}đ, "
+              f"đã bồi thường {memory['prior_comp']}đ, còn {amount}đ")
+    if proposal["amount"] != amount:                    # ghi lại để theo dõi chất lượng model
+        reason += f"; model đề xuất lệch: {proposal['amount']}đ"
     needs_approval = amount > APPROVAL_LIMIT_VND        # chỉ người duyệt thật mới duyệt được, model thì không
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": reason, "proposal": proposal}

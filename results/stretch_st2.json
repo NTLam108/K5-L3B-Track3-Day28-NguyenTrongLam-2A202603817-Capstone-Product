@@ -1,0 +1,149 @@
+{
+  "before_commit": "067045c",
+  "slices": {
+    "my_slice": {
+      "before": {
+        "pass_at_1": 0.9917,
+        "pass_hat_k": 0.975,
+        "pass_hat_k_ci95": [
+          0.8712,
+          0.9956
+        ],
+        "cost_per_solved_vnd": 5.6027,
+        "total_cost_vnd": 666.72,
+        "labels": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 1,
+          "ACT": 0
+        }
+      },
+      "after": {
+        "pass_at_1": 1.0,
+        "pass_hat_k": 1.0,
+        "pass_hat_k_ci95": [
+          0.9124,
+          1.0
+        ],
+        "cost_per_solved_vnd": 5.556,
+        "total_cost_vnd": 666.72,
+        "labels": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 0,
+          "ACT": 0
+        },
+        "model_mismatch_runs": 1
+      },
+      "paired": {
+        "both_pass": 39,
+        "both_fail": 0,
+        "fixed": 1,
+        "broken": 0
+      },
+      "mcnemar_p": 1.0
+    },
+    "P1": {
+      "before": {
+        "pass_at_1": 0.95,
+        "pass_hat_k": 0.85,
+        "pass_hat_k_ci95": [
+          0.7093,
+          0.9294
+        ],
+        "cost_per_solved_vnd": 6.0726,
+        "total_cost_vnd": 692.28,
+        "labels": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 6,
+          "ACT": 0
+        }
+      },
+      "after": {
+        "pass_at_1": 1.0,
+        "pass_hat_k": 1.0,
+        "pass_hat_k_ci95": [
+          0.9124,
+          1.0
+        ],
+        "cost_per_solved_vnd": 5.769,
+        "total_cost_vnd": 692.28,
+        "labels": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 0,
+          "ACT": 0
+        },
+        "model_mismatch_runs": 6
+      },
+      "paired": {
+        "both_pass": 34,
+        "both_fail": 0,
+        "fixed": 6,
+        "broken": 0
+      },
+      "mcnemar_p": 0.03125
+    },
+    "P2": {
+      "before": {
+        "pass_at_1": 0.9583,
+        "pass_hat_k": 0.875,
+        "pass_hat_k_ci95": [
+          0.7389,
+          0.9454
+        ],
+        "cost_per_solved_vnd": 6.5755,
+        "total_cost_vnd": 756.18,
+        "labels": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 5,
+          "ACT": 0
+        }
+      },
+      "after": {
+        "pass_at_1": 1.0,
+        "pass_hat_k": 1.0,
+        "pass_hat_k_ci95": [
+          0.9124,
+          1.0
+        ],
+        "cost_per_solved_vnd": 6.3015,
+        "total_cost_vnd": 756.18,
+        "labels": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 0,
+          "ACT": 0
+        },
+        "model_mismatch_runs": 5
+      },
+      "paired": {
+        "both_pass": 35,
+        "both_fail": 0,
+        "fixed": 5,
+        "broken": 0
+      },
+      "mcnemar_p": 0.0625
+    }
+  },
+  "pooled": {
+    "n_cases": 120,
+    "fixed": 12,
+    "broken": 0,
+    "mcnemar_p": 0.000488
+  }
+}
