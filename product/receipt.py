@@ -6,6 +6,17 @@ from datetime import datetime
 
 _ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
 _DATE = re.compile(r"Ngày giao:\s*(\S+)")
+_DATE_FORMATS = ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d")
+
+
+def _to_iso(raw: str) -> str | None:
+    """Đưa ngày trên phiếu về ISO. Không đọc chắc được thì trả None, không đoán."""
+    for fmt in _DATE_FORMATS:
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
 
 
 def parse(blocks: list[dict]) -> dict:
@@ -18,13 +29,8 @@ def parse(blocks: list[dict]) -> dict:
             out["order_id"], out["order_bbox"] = m.group(1), list(b["bbox"])
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
-            raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
-                    continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
-            out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
+            value = _to_iso(d.group(1))          # chuỗi gốc vẫn còn trong raw_text
+            if value is not None:
+                out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out
