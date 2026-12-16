@@ -38,4 +38,4 @@ python run.py all                         # nếu hội đồng muốn xem đo l
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3, tối đa 6 phút (Drive/YouTube không công khai...). -->
-_(điền)_
+https://youtu.be/iMSea-jLAZ0
