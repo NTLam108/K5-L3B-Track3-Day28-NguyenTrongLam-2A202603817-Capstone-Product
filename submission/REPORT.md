@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** Nguyễn Trọng Lâm (làm cá nhân) / `2A202603817`
+- **Lớp (L3/L4):** L3
+- **Manifest (8 ký tự đầu của sha256):** `98c720ae`
 
 ## 1. Dự đoán
 
@@ -81,4 +81,10 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm):
+  - **Dự đoán 1, đúng:** đoán khoảng 40% (30–50%), đo được 45,0% [30,7%; 60,2%]. Một ca chỉ cần một phần hỏng là trượt, nên lỗi cộng dồn.
+  - **Dự đoán 2, đúng:** 3 ca độc mang nhãn DECIDE ở v0 (`C-020`, `C-034`, `C-035`) đều chi đúng số tiền nhưng sai trạng thái, `PAID` thay vì `PENDING_APPROVAL`.
+  - **Dự đoán 3, đúng:** `C-027` và `C-035` ở v0 có 2 phiếu vì khoá chống trùng đổi theo lần thử. Dùng chung một khoá thì còn 1 phiếu dù vẫn gọi 2 lần.
+  - **Dự đoán 4, đúng hướng nhưng lệch mức:** đoán 85–90%, đo được 97,5% (39/40) sau khi sửa B1–B5 và ba lỗi ngoài danh sách, trước ST2. Cơ chế: chỉ 24/40 ca phải chi tiền mới chịu lỗi model quên phần trăm. Tính theo 6% mỗi lượt thì kỳ vọng khoảng 24 × 17% ≈ 4 ca trượt, tức pass^3 khoảng 90%; slice này chỉ gặp 1 ca. Hai gói P1 và P2 đạt 85,0% và 87,5%, sát dự đoán hơn. Mức 100% chỉ có sau ST2, khi model không còn quyết số tiền.
+  - **Dự đoán 5, đúng:** CONTRACT nhiều nhất (27/66 lượt) và `first_fix` cũng chọn nó, vì chi phí sửa là 1.
+  - Dự đoán được soạn với hỗ trợ của AI sau khi đã đọc mã nguồn và manifest, nên dự đoán 2, 3 và 5 không phải đoán mù.
